@@ -6,229 +6,115 @@
   <title>Hatay ODTÜ Mezunları Derneği</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+<body class="bg-slate-50 font-sans text-slate-800 antialiased flex flex-col min-h-screen">
 
-  <!-- Logo Banner Bölümü -->
-  <section class="bg-blue-900 py-6">
-    <div class="container mx-auto px-4 flex justify-center">
-      <img src="hataylogo.png" alt="Hatay ODTÜ Mezunları Derneği Logo" class="h-40 md:h-56 object-contain">
-    </div>
-  </section>
-
-  <!-- Navigasyon Menüsü -->
-  <header class="bg-blue-900 text-white py-4 sticky top-0 z-50 border-t border-blue-800 shadow-md">
-    <div class="container mx-auto px-4 flex justify-between items-center">
-      <h1 class="text-lg md:text-xl font-bold tracking-wide">Hatay ODTÜ MD</h1>
+  <!-- Üst Menü (Minimal) -->
+  <header class="bg-blue-950/95 backdrop-blur-sm text-white py-4 sticky top-0 z-50 border-b border-blue-900">
+    <div class="container mx-auto px-6 max-w-5xl flex justify-between items-center">
+      <a href="#anasayfa" class="text-lg font-bold tracking-wide text-white">Hatay ODTÜ MD</a>
       
-      <!-- Mobil Menü Butonu -->
-      <button id="menu-btn" class="md:hidden block text-white focus:outline-none">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-        </svg>
-      </button>
-
-      <!-- Masaüstü Navigasyon -->
-      <nav class="hidden md:flex items-center space-x-6">
-        <ul class="flex space-x-6 font-medium">
-          <li><a href="#anasayfa" class="hover:text-yellow-400 transition">Ana Sayfa</a></li>
-          <li><a href="#hakkimizda" class="hover:text-yellow-400 transition">Hakkımızda</a></li>
-          <li><a href="#iletisim" class="hover:text-yellow-400 transition">İletişim</a></li>
-        </ul>
-        <!-- İntranet Geçiş Köprüsü (Modal Tetikleyici) -->
-        <button onclick="acPortalModal()" class="bg-yellow-500 hover:bg-yellow-600 text-blue-950 font-bold px-4 py-2 rounded shadow transition flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
-          Üye Girişi
-        </button>
+      <nav class="flex items-center space-x-6 text-sm font-medium">
+        <a href="#hakkimizda" class="hidden sm:inline-block text-blue-200 hover:text-white transition">Hakkımızda</a>
+        <a href="#iletisim" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg transition shadow-sm">
+          Bize Ulaşın
+        </a>
       </nav>
-    </div>
-
-    <!-- Mobil Navigasyon -->
-    <div id="mobile-menu" class="hidden md:hidden bg-blue-950 border-t border-blue-800">
-      <ul class="flex flex-col items-center py-4 space-y-3 font-medium">
-        <li><a href="#anasayfa" class="block py-2 px-4 hover:text-yellow-400 w-screen text-center">Ana Sayfa</a></li>
-        <li><a href="#hakkimizda" class="block py-2 px-4 hover:text-yellow-400 w-screen text-center">Hakkımızda</a></li>
-        <li><a href="#iletisim" class="block py-2 px-4 hover:text-yellow-400 w-screen text-center">İletişim</a></li>
-        <li class="pt-2">
-          <button onclick="acPortalModal()" class="bg-yellow-500 hover:bg-yellow-600 text-blue-950 font-bold px-6 py-2 rounded shadow block text-center w-64 mx-auto cursor-pointer">
-            Üye Girişi (Portal)
-          </button>
-        </li>
-      </ul>
     </div>
   </header>
 
-  <!-- Hero (Karşılama) Bölümü -->
-  <section id="anasayfa" class="bg-gradient-to-b from-blue-900 to-blue-800 text-white py-20 md:py-28 text-center">
-    <div class="container mx-auto px-4 max-w-3xl">
-      <h2 class="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight">Geleceği Birlikte İnşa Ediyoruz</h2>
-      <p class="text-base md:text-xl text-blue-100 mb-10 leading-relaxed">
-        Hatay ODTÜ Mezunları Derneği, ODTÜ mezunlarını bir araya getirerek sosyal, kültürel and profesyonel etkinlikler düzenler. 
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-        <a href="#iletisim" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg shadow-md transition text-center">
-          Bize Katılın
-        </a>
-        <button onclick="acPortalModal()" class="w-full sm:w-auto bg-transparent border-2 border-white hover:bg-white hover:text-blue-900 text-white font-semibold px-8 py-3 rounded-lg shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
-          </svg>
-          Üye Portalı'na Git
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Hakkımızda Bölümü -->
-  <section id="hakkimizda" class="py-16 bg-white">
-    <div class="container mx-auto px-4 max-w-4xl text-center">
-      <h2 class="text-3xl font-bold text-gray-900 mb-6">Hakkımızda</h2>
-      <p class="text-gray-600 text-lg md:text-xl leading-relaxed font-medium">
-        Aynı akademik ekolün değerlerini Hatay'da dayanışmaya dönüştürüyoruz. Mezun bağlarımızı güçlendirirken, yerel projelerle bölge gençlerinin eğitimine ve şehrimize değer katmayı amaçlıyoruz.
-      </p>
-    </div>
-  </section>
-
-  <!-- İletişim Bölümü -->
-  <section id="iletisim" class="py-16 bg-gray-100 border-t border-gray-200">
-    <div class="container mx-auto px-4 max-w-5xl">
-      <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">İletişim</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+  <!-- Ana Bölüm (Logo & Karşılama) -->
+  <main class="flex-grow">
+    <section id="anasayfa" class="bg-gradient-to-b from-blue-950 via-blue-900 to-blue-800 text-white py-20 md:py-28 px-6 text-center">
+      <div class="container mx-auto max-w-3xl flex flex-col items-center">
+        <img src="hataylogo.png" alt="Hatay ODTÜ Mezunları Derneği Logo" class="h-32 md:h-44 object-contain mb-8 drop-shadow-md">
         
-        <!-- İletişim Bilgileri -->
-        <div class="space-y-6">
-          <p class="text-lg text-gray-700 font-medium">Bizimle her zaman iletişime geçebilirsiniz:</p>
-          <div class="space-y-4 text-gray-600">
-            <p class="flex items-center gap-3">
-              <span class="text-blue-900 font-bold">📧 E-posta:</span> dernek@hatayodtumd.org
-            </p>
-            <p class="flex items-center gap-3">
-              <span class="text-blue-900 font-bold">📞 Telefon:</span> +90 555 123 45 67
-            </p>
-            <p class="flex items-start gap-3">
-              <span class="text-blue-900 font-bold shrink-0">📍 Adres:</span> 
-              <span>Gümüşgöze Mahallesi Yayla1 Sokak No:8/3,<br>Defne, Hatay, Türkiye 31000</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- İletişim Formu -->
-        <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-200">
-          <h3 class="text-xl font-semibold text-gray-900 mb-4">Bize Yazın</h3>
-          <form action="https://formspree.io/f/mzzaojbg" method="POST" class="space-y-4">
-            <div>
-              <input type="text" name="name" placeholder="Adınız" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" required>
-            </div>
-            <div>
-              <input type="email" name="email" placeholder="E-posta Adresiniz" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" required>
-            </div>
-            <div>
-              <textarea name="message" placeholder="Mesajınız" class="w-full p-3 border border-gray-300 rounded-lg h-32 resize-none focus:outline-none focus:ring-2 focus:ring-blue-600" required></textarea>
-            </div>
-            <button type="submit" class="w-full bg-blue-900 text-white font-semibold py-3 rounded-lg hover:bg-blue-800 transition shadow">Mesajı Gönder</button>
-          </form>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- AKILLI YÖNLENDİRME PENCERESİ (MODAL) -->
-  <div id="portal-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 max-w-md w-full overflow-hidden transform transition-all scale-100">
-      <div class="bg-blue-900 text-white p-6 relative">
-        <h3 class="text-xl font-bold tracking-wide flex items-center gap-2">
-          🔒 Üye Portalı Güvenli Geçiş
-        </h3>
-        <p class="text-blue-200 text-sm mt-1">Hatay ODTÜ MD İntranet Altyapısı</p>
-        <button onclick="kapatPortalModal()" class="absolute top-4 right-4 text-blue-300 hover:text-white transition text-2xl font-bold focus:outline-none">&times;</button>
-      </div>
-      <div class="p-6 space-y-5">
-        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 text-sm text-blue-900 rounded-r-lg leading-relaxed">
-          Portal içeriği yalnızca derneğimize ait olan <strong>@hatayodtumd.org</strong> kurumsal Google Workspace e-posta hesaplarına açıktır.
-        </div>
-        
-        <p class="text-gray-600 text-sm leading-relaxed">
-          Tarayıcınızda çakışan harici hesaplardan dolayı hata almamak için lütfen aşağıdaki adımları izleyin:
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-5 tracking-tight">
+          Geleceği Birlikte İnşa Ediyoruz
+        </h1>
+        <p class="text-base md:text-lg text-blue-100/90 mb-8 max-w-xl leading-relaxed">
+          Hatay ODTÜ Mezunları Derneği, ODTÜ mezunlarını bir araya getirerek sosyal, kültürel ve profesyonel etkinlikler düzenler.
         </p>
+        
+        <a href="#iletisim" class="bg-white text-blue-950 hover:bg-blue-50 font-semibold px-8 py-3 rounded-lg shadow-lg transition">
+          Bize Ulaşın
+        </a>
+      </div>
+    </section>
 
-        <div class="space-y-3">
-          <a href="https://portal.hatayodtumd.org" target="_blank" onclick="kapatPortalModal()" class="block w-full bg-blue-900 hover:bg-blue-800 text-white text-center font-semibold py-3 rounded-xl transition shadow hover:shadow-md">
-            🚀 Doğrudan Portala Git
-          </a>
-          <div class="relative flex py-2 items-center">
-            <div class="flex-grow border-t border-gray-200"></div>
-            <span class="flex-shrink mx-4 text-gray-400 text-xs font-semibold uppercase">Oturum Hatası Alıyorsanız</span>
-            <div class="flex-grow border-t border-gray-200"></div>
+    <!-- Hakkımızda -->
+    <section id="hakkimizda" class="py-16 md:py-20 px-6 bg-white border-b border-slate-100">
+      <div class="container mx-auto max-w-2xl text-center">
+        <h2 class="text-2xl font-bold text-blue-950 mb-4">Hakkımızda</h2>
+        <p class="text-slate-600 text-base md:text-lg leading-relaxed">
+          Aynı akademik ekolün değerlerini Hatay'da dayanışmaya dönüştürüyoruz. Mezun bağlarımızı güçlendirirken, yerel projelerle bölge gençlerinin eğitimine ve şehrimize değer katmayı amaçlıyoruz.
+        </p>
+      </div>
+    </section>
+
+    <!-- İletişim (Bize Ulaşın) -->
+    <section id="iletisim" class="py-16 md:py-20 px-6 bg-slate-50">
+      <div class="container mx-auto max-w-4xl">
+        <h2 class="text-2xl font-bold text-center text-blue-950 mb-10">Bize Ulaşın</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+          
+          <!-- İletişim Bilgileri -->
+          <div class="space-y-5 text-slate-600 pt-2">
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-blue-800 mb-1">E-posta</span>
+              <a href="mailto:dernek@hatayodtumd.org" class="text-slate-800 hover:text-blue-700 transition font-medium">
+                dernek@hatayodtumd.org
+              </a>
+            </div>
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-blue-800 mb-1">Telefon</span>
+              <a href="tel:+905551234567" class="text-slate-800 hover:text-blue-700 transition font-medium">
+                +90 555 123 45 67
+              </a>
+            </div>
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-blue-800 mb-1">Adres</span>
+              <p class="text-slate-800 leading-relaxed">
+                Gümüşgöze Mahallesi Yayla1 Sokak No:8/3,<br>
+                Defne, Hatay, Türkiye 31000
+              </p>
+            </div>
           </div>
-          <a href="https://accounts.google.com/Logout" target="_blank" class="block w-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-center text-sm font-medium py-2.5 rounded-xl transition border border-gray-200">
-            🔏 Google Oturumlarını Sıfırla (Çıkış Yap)
-          </a>
-          <p class="text-[11px] text-gray-400 text-center italic">
-            Önce oturumları sıfırlayıp ardından "Doğrudan Portala Git" butonunu kullanabilirsiniz.
-          </p>
+
+          <!-- İletişim Formu -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <form action="https://formspree.io/f/mzzaojbg" method="POST" class="space-y-4">
+              <input type="text" name="name" placeholder="Adınız" class="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent" required>
+              <input type="email" name="email" placeholder="E-posta Adresiniz" class="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent" required>
+              <textarea name="message" placeholder="Mesajınız" class="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-lg h-28 resize-none focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent" required></textarea>
+              <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold py-2.5 rounded-lg transition shadow-sm">
+                Mesajı Gönder
+              </button>
+            </form>
+          </div>
+
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <!-- Footer Bölümü -->
-  <footer class="bg-blue-950 text-gray-400 py-6 border-t border-blue-900 text-sm text-center">
-    <div class="container mx-auto px-4">
+  <!-- Alt Bilgi -->
+  <footer class="bg-blue-950 text-blue-200/70 py-6 text-xs text-center border-t border-blue-900">
+    <div class="container mx-auto px-6">
       <p>&copy; 2026 Hatay ODTÜ Mezunları Derneği. Tüm hakları saklıdır.</p>
     </div>
   </footer>
 
-  <!-- Fonksiyonel Scriptler -->
+  <!-- Yumuşak Kaydırma -->
   <script>
-    // Linklere tıklandığında yumuşak kaydırma (Smooth Scrolling)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
-        const hrefAttr = this.getAttribute('href');
-        if (hrefAttr.startsWith('#')) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
           e.preventDefault();
-          const target = document.querySelector(hrefAttr);
-          if(target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
+          target.scrollIntoView({ behavior: 'smooth' });
         }
       });
-    });
-
-    // Mobil Menü Aç/Kapat Kontrolü
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    // Mobil menüdeki linklere tıklanınca menüyü otomatik kapat
-    document.querySelectorAll('#mobile-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-    });
-
-    // MODEL PENCERE KONTROLLERİ
-    const portalModal = document.getElementById('portal-modal');
-
-    function acPortalModal() {
-      portalModal.classList.remove('hidden');
-      portalModal.classList.add('flex');
-      document.body.style.overflow = 'hidden'; // Arka plan kaymasını engelle
-    }
-
-    function kapatPortalModal() {
-      portalModal.classList.remove('flex');
-      portalModal.classList.add('hidden');
-      document.body.style.overflow = ''; // Kaymayı geri aç
-    }
-
-    // Modal dışına tıklandığında kapatma
-    portalModal.addEventListener('click', (e) => {
-      if (e.target === portalModal) {
-        kapatPortalModal();
-      }
     });
   </script>
 </body>
